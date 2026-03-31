@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort or Explode — The Fast-Paced Sorting Game</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111114;
+            --primary-accent: #FF4500; /* Explosive orange */
+            --primary-accent-glow: rgba(255, 69, 0, 0.4);
+            --text-main: #FFFFFF;
+            --text-muted: #8E8E93;
+            --border-color: #2C2C2E;
+            --iphone-bezel: #1C1C1E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Navigation --- */
+        nav {
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--primary-accent);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #1a1515 0%, #050505 100%);
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-icon-hero {
+            width: 120px;
+            height: 120px;
+            /* iPhone Squircle shape approximation */
+            border-radius: 27px; /* Fallback */
+            clip-path: inset(0% round 22.5%);
+            margin-bottom: 40px;
+            background-color: var(--border-color); /* Placeholder bg */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px var(--primary-accent-glow);
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: inline-block;
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border-color);
+            transform: translateY(-5px);
+        }
+
+        /* --- Showcase Section --- */
+        .showcase {
+            padding: 150px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- iPhone Bezel --- */
+        .iphone-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .iphone-mockup {
+            position: relative;
+            background: var(--iphone-bezel);
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 10px rgba(255,255,255,0.1);
+            border: 2px solid #3A3A3C;
+            flex-shrink: 0;
+            width: 300px;
+            height: 610px;
+        }
+
+        .iphone-mockup::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 20px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        .iphone-mockup.landscape {
+            width: 610px;
+            height: 300px;
+        }
+
+        .iphone-mockup.landscape::after {
+            top: 50%;
+            left: 22px;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 80px;
+        }
+
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+
+        .iphone-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 100px 20px;
+            background-color: var(--card-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--primary-accent);
+            margin-bottom: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #1C1C1E;
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-accent);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px 20px 50px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--primary-accent);
+            margin-bottom: 20px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        .copyright {
+            color: #48484A;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .cta-group { flex-direction: column; width: 100%; padding: 0 40px; }
+            .nav-links { display: none; }
+            .iphone-mockup.landscape { width: 90vw; height: 45vw; max-width: 530px; max-height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">SORT OR EXPLODE</a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="index.html">Support</a>
+            <a href="privacy-policy.html">Privacy</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="resources/app-icon.png" alt="Icon" class="app-icon-hero">
+            <h1>SORT OR EXPLODE</h1>
+            <p>A fast-paced sorting game. Can you beat the clock before the bomb goes off?</p>
+            <div class="cta-group">
+                <a href="#features" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>FEATURES</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>High Speed Action</h3>
+                <p>Think fast and act faster! Every millisecond counts when sorting the items before time runs out.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Game Center Ready</h3>
+                <p>Compete with friends and players worldwide. Climb to the top of the leaderboards and earn exclusive achievements.</p>
+            </div>
+            <div class="feature-card">
+                <h3>100% Private</h3>
+                <p>No tracking, no analytics, no hassle. Everything runs locally on your device for total peace of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="screenshots" class="showcase">
+        <div class="section-header">
+            <h2>IN ACTION</h2>
+        </div>
+        <div class="iphone-container">
+            <!-- Screen 1 -->
+            <div class="iphone-mockup landscape">
+                <div class="iphone-screen">
+                    <img src="resources/screen1.png" alt="Game Screen 1">
+                </div>
+            </div>
+            <!-- Screen 2 -->
+            <div class="iphone-mockup landscape">
+                <div class="iphone-screen">
+                    <img src="resources/screen2.png" alt="Game Screen 2">
+                </div>
+            </div>
+            <!-- Screen 3 -->
+            <div class="iphone-mockup landscape">
+                <div class="iphone-screen">
+                    <img src="resources/screen3.png" alt="Game Screen 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <a href="#" class="footer-logo">SORT OR EXPLODE</a>
+        <div class="footer-links">
+            <a href="index.html">Support</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="mailto:support@sortorexplode.app">Contact Us</a>
+        </div>
+        <p class="copyright">&copy; 2026 Sort or Explode. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
