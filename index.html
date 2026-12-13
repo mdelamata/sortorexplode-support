@@ -1,207 +1,360 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Sort or Explode</title>
-    <style>
-        :root {
-            --bg-color: #0F0F12;
-            --card-bg: #1A1A22;
-            --primary-accent: #FF4500; /* Explosive orange/red */
-            --primary-accent-hover: #FF6347;
-            --text-main: #FFFFFF;
-            --text-muted: #A0A0AB;
-            --border-color: #2A2A38;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sort or Explode! – Think fast, sort faster</title>
+<meta name="description" content="Drag each bomb into the zone of its colour before the fuse runs out. Retro arcade for iPhone: Classic, Survival and Dungeon modes, Game Center. Works offline.">
+<meta name="theme-color" content="#E8271F">
+<link rel="canonical" href="https://mdelamata.github.io/sortorexplode-support/">
+<meta name="apple-itunes-app" content="app-id=918948319">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sort or Explode!">
+<meta property="og:title" content="Sort or Explode! – Think fast, sort faster">
+<meta property="og:description" content="Drag the bombs to their colour before BOOM. Classic, Survival and the new Dungeon mode with bosses. Retro arcade for iPhone.">
+<meta property="og:url" content="https://mdelamata.github.io/sortorexplode-support/">
+<meta property="og:image" content="https://mdelamata.github.io/sortorexplode-support/resources/s03.png">
+<meta property="og:image:alt" content="Sort or Explode gameplay: red and blue bombs and their zones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sort or Explode! – Think fast, sort faster">
+<meta name="twitter:description" content="Retro arcade for iPhone. Sort the bombs by colour before they explode. New Dungeon mode.">
+<meta name="twitter:image" content="https://mdelamata.github.io/sortorexplode-support/resources/s03.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Sort or Explode!","operatingSystem":"iOS","applicationCategory":"GameApplication","description":"Retro arcade game for iPhone: drag each bomb into the zone of its colour before the fuse runs out. Classic, Survival and Dungeon modes.","image":"https://mdelamata.github.io/sortorexplode-support/resources/app-icon.png","url":"https://mdelamata.github.io/sortorexplode-support/","downloadUrl":"https://apps.apple.com/app/id918948319","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="icon" href="resources/app-icon.png">
+<style>
+@font-face{font-family:"Arcade";src:url(resources/arcade.ttf) format("truetype");font-display:swap}
+/* Tokens = the game's own colours */
+:root{
+  --red:#E8271F; --red-deep:#B81610; --blue:#0A55FF; --yellow:#FFE600;
+  --grey:#383838; --ink:#161618; --cream:#F4F1EA; --card:#fff; --fill:#EEEAE2; --border:#DDD7CB; --secondary:#7A756C;
+  --circle:rgba(255,255,255,.2);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --arcade:"Arcade","Courier New",monospace;
+  --bg:var(--red); --fg:#fff;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);transition:background .6s ease,color .6s ease;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body[data-tone="grey"]{--bg:var(--grey);--fg:#F2F2F2}
+body[data-tone="cream"]{--bg:var(--cream);--fg:var(--ink)}
+body[data-tone="ink"]{--bg:var(--ink);--fg:#F2EFEA}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;opacity:.8}
+h1,h2,h3{font-family:var(--arcade);font-weight:400;letter-spacing:.02em;line-height:1.05;text-transform:uppercase}
+h1{font-size:clamp(30px,4.2vw,52px);text-shadow:0 0 18px rgba(255,255,255,.25)}
+h2{font-size:clamp(24px,3.2vw,40px)}
+p.lead{font-size:clamp(17px,2vw,21px);line-height:1.5;opacity:.9;max-width:34em}
+#bar{position:fixed;inset:0 auto auto 0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--yellow);z-index:50}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-main);
-            background-color: var(--bg-color);
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            -webkit-font-smoothing: antialiased;
-        }
+nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 0;transition:background .4s}
+nav.solid{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--arcade);font-size:20px;letter-spacing:.03em}
+.brand img{width:34px;height:34px;border-radius:8px}
+.links{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1}
+.navcta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--circle);opacity:1!important}
+body[data-tone="cream"] .navcta{background:var(--ink);color:#fff}
 
-        .container {
-            background: var(--card-bg);
-            padding: 60px 40px;
-            border-radius: 32px;
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--border-color);
-        }
+/* landscape phone with bezel */
+.phone{--w:560px;width:var(--w);aspect-ratio:2868/1320;position:relative;container-type:inline-size;flex:none;
+  filter:drop-shadow(0 40px 50px rgba(0,0,0,.4)) drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.phone .body{position:absolute;inset:-2.6cqw;border-radius:7.5cqw;background:linear-gradient(145deg,#4a4a50 0%,#1b1b1d 18%,#0e0e10 50%,#232326 85%,#55555c 100%);padding:1.4cqw}
+.phone .body::before{content:"";position:absolute;inset:.5cqw;border-radius:7cqw;border:.35cqw solid #000;pointer-events:none}
+.phone .screen{position:absolute;inset:0;border-radius:5.5cqw;overflow:hidden;background:#000;z-index:1}
+.phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .8s ease}
+.phone .screen img.on{opacity:1;transform:none}
+.phone .island{position:absolute;z-index:3;left:1.6cqw;top:50%;width:2.6cqw;height:9cqw;margin-top:-4.5cqw;border-radius:2cqw;background:#000}
+.phone .gloss{position:absolute;inset:0;border-radius:5.5cqw;z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 30%)}
 
-        .header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
+/* hero */
+.hero{position:relative;min-height:100svh;padding:120px 0 80px;overflow:hidden;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;position:relative;z-index:2}
+.hero .app{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.hero .app img{width:84px;height:84px;border-radius:19px;box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 1.5px rgba(255,255,255,.4)}
+.hero .app b{font-family:var(--arcade);font-weight:400;font-size:22px;display:block}
+.hero .app span{opacity:.85;font-size:15px}
+.hero h1{margin-bottom:24px}
+.hero .row{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;margin-top:34px}
+.hero .note{font-size:14px;opacity:.85}
+.hero .stage{display:flex;justify-content:center;position:relative}
+.hero .phone{--w:min(620px,100%);transform:rotate(-3deg) translateY(var(--py,0px))}
+.badge{display:inline-block;transition:transform .2s}
+.badge:hover{transform:translateY(-2px) scale(1.03)}
+.badge img{height:56px;width:auto}
+.cta .badge img{height:64px}
+.floaty{position:absolute;font-family:var(--arcade);font-size:20px;background:var(--yellow);color:#000;border-radius:14px;padding:10px 16px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:bob 4.6s ease-in-out infinite}
+.floaty.f1{left:-2%;top:6%}
+.floaty.f2{right:0;bottom:2%;animation-delay:-2.3s;background:#000;color:var(--yellow)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.scrollhint{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;z-index:2}
+.scrollhint::after{content:"";display:block;width:1.5px;height:30px;margin:8px auto 0;background:#fff;transform-origin:top;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* checker deco like the arena floor */
+.hazard{position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#000 14px 28px);opacity:.9}
+.hazard.t{top:0}.hazard.b{bottom:0}
 
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            /* iPhone Squircle shape approximation */
-            border-radius: 18px; /* Fallback */
-            clip-path: inset(0% round 22.5%);
-            margin-bottom: 24px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-            background-color: var(--border-color); /* Placeholder bg */
-        }
+/* story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px}
+.story .sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;order:2}
+.story .sticky .phone{--w:100%}
+.steps{order:1}
+.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:.25;transition:opacity .5s,transform .5s;transform:translateX(-14px)}
+.step.active{opacity:1;transform:none}
+.step .num{font-family:var(--arcade);font-size:60px;line-height:1;opacity:.45}
+.step .mini{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:14px;padding:8px 14px;border-radius:999px;background:var(--circle)}
+body[data-tone="cream"] .chips span{background:var(--fill)}
 
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin-bottom: 8px;
-            letter-spacing: -0.04em;
-        }
+/* features */
+.features{padding:140px 0}
+.features header{max-width:760px;margin-bottom:56px}
+.features header h2{margin:14px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.tile{background:var(--card);color:var(--ink);border-radius:24px;padding:28px;grid-column:span 4;display:flex;flex-direction:column;gap:10px;min-height:230px;opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease,box-shadow .3s}
+.tile.in{opacity:1;transform:none}
+.tile:hover{box-shadow:0 18px 40px rgba(22,22,24,.14);transform:translateY(-4px)}
+.tile.wide{grid-column:span 8}
+.tile.dark{background:var(--grey);color:#F2F2F2}
+.tile.redt{background:var(--red);color:#fff}
+.tile.bluet{background:var(--blue);color:#fff}
+.tile .eyebrow{color:var(--secondary)}.tile.dark .eyebrow,.tile.redt .eyebrow,.tile.bluet .eyebrow{color:inherit}
+.tile h3{font-size:24px;line-height:1.1}
+.tile p{font-size:16px;line-height:1.45;opacity:.8}
+.tile .big{font-family:var(--arcade);font-size:72px;line-height:1;margin-top:auto}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.modes b{font-weight:600;background:var(--fill);border:1.5px solid var(--border);border-radius:20px;padding:16px;font-size:17px}
+.modes small{display:block;color:var(--secondary);font-size:13px;font-weight:400;margin-top:2px}
+.levels{display:flex;gap:6px;margin-top:auto}
+.levels i{flex:1;height:44px;border-radius:10px;font-style:normal;font-family:var(--arcade);font-size:13px;display:grid;place-items:center;color:#000}
+.levels .l1{background:#7FD08A}.levels .l2{background:var(--yellow)}.levels .l3{background:#FF9A3C}.levels .l4{background:var(--red);color:#fff}
 
-        .subtitle {
-            color: var(--primary-accent);
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
+/* cta */
+.cta{position:relative;padding:150px 0 120px;text-align:center;overflow:hidden;background:var(--red);color:#fff}
+.cta .wrap{position:relative;z-index:2}
+.cta img.icon{width:128px;height:128px;border-radius:29px;margin:0 auto 32px;box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.4)}
+.cta h2{margin-bottom:18px}
+.cta .badge{margin-top:34px}
+footer{background:var(--red);color:rgba(255,255,255,.85);padding:0 0 40px;text-align:center;font-size:14px}
+footer a{margin:0 10px}
 
-        .section {
-            margin-bottom: 48px;
-        }
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
 
-        h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-            color: var(--primary-accent);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .faq-item {
-            margin-bottom: 32px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 24px;
-        }
-
-        .faq-item:last-child {
-            border-bottom: none;
-        }
-
-        .faq-question {
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-            color: var(--text-main);
-        }
-
-        .faq-answer {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        .contact-card {
-            background: rgba(255, 69, 0, 0.05);
-            border: 1px solid rgba(255, 69, 0, 0.2);
-            padding: 32px;
-            border-radius: 24px;
-            text-align: center;
-        }
-
-        .contact-btn {
-            display: inline-block;
-            background-color: var(--primary-accent);
-            color: #FFF;
-            text-decoration: none;
-            padding: 14px 32px;
-            border-radius: 12px;
-            font-weight: 700;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            margin-top: 16px;
-        }
-
-        .contact-btn:hover {
-            background-color: var(--primary-accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(255, 69, 0, 0.2);
-        }
-
-        .nav-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-accent);
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 40px 24px;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+@media (max-width:900px){
+  .links a:not(.navcta){display:none}
+  .hero{padding-top:100px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}
+  .hero .app,.hero .row{justify-content:center}
+  .hero .stage{margin-top:20px}
+  .floaty{display:none}
+  .story .wrap{grid-template-columns:minmax(0,1fr)}
+  .story .sticky{display:none}
+  .step{min-height:auto;padding:70px 0;opacity:1;transform:none;align-items:center;text-align:center}
+  .step .mini{display:block;--w:min(420px,88vw);margin:20px 0 4px}
+  .step .num{font-size:56px}
+  .chips{justify-content:center}
+  .tile,.tile.wide{grid-column:span 12}
+  .features{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.tile{opacity:1;transform:none}}
+</style>
 </head>
+<body data-tone="red">
+<div id="bar"></div>
 
-<body>
-    <div class="container">
-        <div class="header">
-            <img src="resources/app-icon.png" alt="Sort or Explode Icon" class="app-icon">
-            <h1>Sort or Explode</h1>
-            <div class="subtitle">Support Center</div>
-        </div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="resources/app-icon.png" alt="">Sort or Explode</a>
+  <div class="links"><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a><a class="navcta" href="#get">Get the app</a></div>
+</div></nav>
 
-        <div class="section">
-            <h2>✨ Frequently Asked Questions</h2>
-
-            <div class="faq-item">
-                <div class="faq-question">How do I play the game?</div>
-                <div class="faq-answer">Simply sort the incoming items into their correct categories before the time runs out and the bomb explodes! Be fast and precise.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Does the game require an internet connection?</div>
-                <div class="faq-answer">No, the core game is completely offline and all data is kept locally. However, an internet connection is required to post your top scores to Game Center.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Is my data private?</div>
-                <div class="faq-answer">Absolutely. We have no tracking, no analytics, and no third-party ad networks. Everything happens locally on your device or via Apple's secure Game Center.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Is the app free to play?</div>
-                <div class="faq-answer">Yes, the game is free to download and enjoy!</div>
-            </div>
-        </div>
-
-        <div class="contact-card">
-            <h2>📬 Still need help?</h2>
-            <p>If you have any questions, found a bug, or have a suggestion, we'd love to hear from you!</p>
-            <a href="mailto:hello.ws.apps+sortorexplode@gmail.com" class="contact-btn">Email Support</a>
-        </div>
-
-        <div class="nav-links">
-            <a href="marketing.html">About the Game</a>
-            <a href="privacy-policy.html">Privacy Policy</a>
-        </div>
+<!-- HERO -->
+<header class="hero" id="top" data-tone="red">
+  <div class="hazard t" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="app rv"><img src="resources/app-icon.png" alt="Sort or Explode app icon"><div><b>Sort or Explode!</b><span>Retro arcade for iPhone</span></div></div>
+      <h1 class="rv">Think fast.<br>Sort faster.</h1>
+      <p class="lead rv">Bombs keep dropping. Grab each one, throw it into the zone of its colour and do it before the fuse runs out. One mistake and BOOM.</p>
+      <div class="row rv">
+        <a class="badge" id="get" href="https://apps.apple.com/app/id918948319" aria-label="Download on the App Store"><img src="resources/appstore-badge.svg" alt="Download on the App Store"></a>
+        <span class="note">iPhone · Works offline</span>
+      </div>
     </div>
-</body>
+    <div class="stage rv">
+      <div class="floaty f1">Red!</div>
+      <div class="phone" id="heroPhone">
+        <div class="body"></div>
+        <div class="screen"><img class="on" src="resources/s01.png" alt="Sort or Explode main menu"></div>
+        <div class="island"></div><div class="gloss"></div>
+      </div>
+      <div class="floaty f2">BOOM!</div>
+    </div>
+  </div>
+  <div class="scrollhint">Scroll</div>
+</header>
 
+<!-- STORY -->
+<section class="story" id="story" data-tone="grey">
+  <div class="wrap">
+    <div class="steps">
+      <article class="step" data-i="0">
+        <div class="num">01</div>
+        <span class="eyebrow">The rule</span>
+        <h2>Red to red.<br>Blue to blue.</h2>
+        <p class="lead">Every bomb has a colour and every zone waits at a side of the arena. Pick the bomb up, throw it where it belongs.</p>
+        <div class="chips"><span>Drag &amp; throw</span><span>Two colours</span><span>One finger</span></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="resources/s03.png" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="1">
+        <div class="num">02</div>
+        <span class="eyebrow">The fuse</span>
+        <h2>Defuse them<br>before they blow.</h2>
+        <p class="lead">Each bomb is about to explode shortly after it appears. Stay focused, react quickly and keep the chaos under control.</p>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="resources/s05.png" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="2">
+        <div class="num">03</div>
+        <span class="eyebrow">Classic &amp; Survival</span>
+        <h2>Then it gets<br>out of hand.</h2>
+        <p class="lead">Wave after wave in Classic, or Survival for as long as you last. More bombs, faster bombs, less time.</p>
+        <div class="chips"><span>Classic</span><span>Survival</span><span>Hell mode</span></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="resources/s04.png" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="3">
+        <div class="num">04</div>
+        <span class="eyebrow">Dungeon mode</span>
+        <h2>Sort. Fight.<br>Go deeper.</h2>
+        <p class="lead">Every 5 bombs of a colour you sort become a burst that hits the monster. Beat ghosts, bats, knights, wolves and dragons, break the hatch and keep your hearts.</p>
+        <div class="chips"><span>3 dungeons</span><span>Bosses</span><span>Bestiary</span></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="resources/s02.png" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="4">
+        <div class="num">05</div>
+        <span class="eyebrow">Leaderboards</span>
+        <h2>Who is the best<br>defuser?</h2>
+        <p class="lead">Climb the high scores on your device and the Game Center leaderboards, and earn achievements along the way.</p>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="resources/s06.png" alt=""></div><div class="island"></div></div>
+      </article>
+    </div>
+    <div class="sticky">
+      <div class="phone" id="storyPhone">
+        <div class="body"></div>
+        <div class="screen">
+          <img class="on" src="resources/s03.png" alt="Bombs sorted into the red and blue zones" data-i="0">
+          <img src="resources/s05.png" alt="A bomb explodes" data-i="1">
+          <img src="resources/s04.png" alt="Hell difficulty" data-i="2">
+          <img src="resources/s02.png" alt="Dungeon mode: a ghost and a bat" data-i="3">
+          <img src="resources/s06.png" alt="High scores" data-i="4">
+        </div>
+        <div class="island"></div><div class="gloss"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" data-tone="cream">
+  <div class="wrap">
+    <header class="rv">
+      <span class="eyebrow">Why it works</span>
+      <h2>Simple to play.<br>Hard to master.</h2>
+      <p class="lead">A tiny rule, a lot of panic. Short rounds, instant restarts and a retro look with chiptune music.</p>
+    </header>
+    <div class="grid">
+      <div class="tile wide">
+        <span class="eyebrow">Game modes</span>
+        <h3>Pick your panic</h3>
+        <p>Survive as long as you can, clear wave after wave of bombs, or go down into the dungeons. Grab and throw physics with a little help from the assists.</p>
+        <div class="modes">
+          <b>Survival<small>Last as long as you can</small></b>
+          <b>Classic<small>Wave after wave</small></b>
+          <b>Dungeon<small>Bosses, hearts, levels</small></b>
+        </div>
+      </div>
+      <div class="tile redt">
+        <span class="eyebrow">Retro</span>
+        <h3>Pixels and chiptune</h3>
+        <p>Handmade pixel art, arcade font, brand-new sounds and effects.</p>
+        <div class="big">8-bit</div>
+      </div>
+      <div class="tile wide dark">
+        <span class="eyebrow">Dungeon mode</span>
+        <h3>Sort your way down</h3>
+        <p>Three dungeons, level after level. Every 5 bombs of a colour you sort become a burst that hits the monster. Ghosts, bats, slimes, spiders, knights, orcs, wolves and dragons want your bombs. Break the hatch, find the chests, keep your hearts.</p>
+        <div class="big">BOSS!</div>
+      </div>
+      <div class="tile bluet">
+        <span class="eyebrow">Game Center</span>
+        <h3>Compete worldwide</h3>
+        <p>Leaderboards and achievements, optional and never in the way.</p>
+      </div>
+      <div class="tile" style="grid-column:span 12;min-height:0">
+        <span class="eyebrow">Offline</span>
+        <h3>Play anywhere</h3>
+        <p>No account, no network. English and Spanish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" data-tone="red">
+  <div class="hazard t" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="icon rv" src="resources/app-icon.png" alt="Sort or Explode app icon">
+    <h2 class="rv">The fuse is<br>already lit.</h2>
+    <p class="lead rv" style="margin-inline:auto">How long can you survive the explosions?</p>
+    <a class="badge rv" href="https://apps.apple.com/app/id918948319" aria-label="Download on the App Store"><img src="resources/appstore-badge.svg" alt="Download on the App Store"></a>
+  </div>
+</section>
+<footer data-tone="red">
+  <a href="support.html">Support</a>·<a href="privacy-policy.html">Privacy Policy</a>·<a href="mailto:hello.ws.apps+sortorexplode@gmail.com">Contact</a>
+  <p style="margin-top:14px;font-size:12px;opacity:.8">&copy; 2026 Sort or Explode. App Store is a service mark of Apple Inc.</p>
+</footer>
+
+<script>
+(()=>{
+const $=(s,c=document)=>[...c.querySelectorAll(s)];
+const body=document.body, nav=$('#nav')[0], bar=$('#bar')[0];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$('.rv,.tile').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('tile')?(i%3)*80:0)+'ms';io.observe(el)});
+
+const imgs=$('#storyPhone .screen img'), steps=$('.step');
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    steps.forEach(s=>s.classList.toggle('active',s===e.target));
+    const i=+e.target.dataset.i; imgs.forEach(im=>im.classList.toggle('on',+im.dataset.i===i));
+  }
+}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+
+const tones=$('[data-tone]').filter(el=>el!==body);
+function tone(){
+  const mid=innerHeight*.5; let t='red';
+  for(const el of tones){const r=el.getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid){t=el.dataset.tone;break}}
+  if(body.dataset.tone!==t)body.dataset.tone=t;
+}
+const hero=$('#heroPhone')[0]; let tick=false;
+function onScroll(){
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+  nav.classList.toggle('solid',y>40);
+  if(hero&&y<innerHeight*1.2){hero.style.transform='rotate('+(-3+Math.min(y/innerHeight,1)*3)+'deg) translateY('+(-y*.1)+'px)'}
+  tone(); tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+$('a[href="#top"],a[href="#get"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault(); scrollTo({top:0,left:0,behavior:'smooth'}); history.replaceState(null,'',location.pathname+location.search);
+}));
+})();
+</script>
+</body>
 </html>

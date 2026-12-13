@@ -6,15 +6,15 @@ This repository contains the website for the **Sort or Explode** mobile game, ho
 
 The website is served through GitHub Pages at:
 
-- **Support (Main Index):** [https://mdelamata.github.io/sortorexplode-support/](https://mdelamata.github.io/sortorexplode-support/)
+- **Marketing (home):** [https://mdelamata.github.io/sortorexplode-support/](https://mdelamata.github.io/sortorexplode-support/)
+- **Support:** [https://mdelamata.github.io/sortorexplode-support/support.html](https://mdelamata.github.io/sortorexplode-support/support.html)
 - **Privacy Policy:** [https://mdelamata.github.io/sortorexplode-support/privacy-policy.html](https://mdelamata.github.io/sortorexplode-support/privacy-policy.html)
-- **Marketing / About:** [https://mdelamata.github.io/sortorexplode-support/marketing.html](https://mdelamata.github.io/sortorexplode-support/marketing.html)
 
 ## File Structure
 
-1. `index.html` - **Support** page (Main entry point).
+1. `index.html` - **Marketing** page (home, features and screenshots).
 2. `privacy-policy.html` - **Privacy Policy** (Zero tracking, local data, Game Center only).
-3. `marketing.html` - **Marketing** page (Features and screenshots).
+3. `support.html` - **Support** page (FAQ and contact). `marketing.html` only redirects to the home page (old URL).
 4. `resources/` - Directory containing `app-icon.png` and game screenshots.
 
 ## About the App
